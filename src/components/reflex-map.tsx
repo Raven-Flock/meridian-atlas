@@ -58,27 +58,29 @@ export function ReflexMap({
 
 function FootPlate() {
   return (
-    <g className="fill-panel stroke-earth/50" strokeWidth="1.6" pointerEvents="none">
-      <path d="M104 156 C68 160 42 192 40 236 C38 292 52 352 80 388 C102 414 140 424 170 416 C204 406 224 364 222 312 C220 252 204 196 174 168 C152 150 128 150 104 156 Z" />
-      <ellipse cx="202" cy="150" rx="12" ry="22" />
-      <ellipse cx="178" cy="136" rx="13" ry="26" />
-      <ellipse cx="150" cy="128" rx="14" ry="28" />
-      <ellipse cx="118" cy="132" rx="15" ry="30" />
-      <ellipse cx="74" cy="136" rx="30" ry="40" />
-    </g>
+    <image
+      href={`${import.meta.env.BASE_URL}reflex/sole.jpg`}
+      x="0"
+      y="0"
+      width={VIEWBOX.foot.w}
+      height={VIEWBOX.foot.h}
+      preserveAspectRatio="xMidYMid meet"
+      pointerEvents="none"
+    />
   );
 }
 
 function HandPlate() {
   return (
-    <g className="fill-panel stroke-earth/50" strokeWidth="1.6" pointerEvents="none">
-      <path d="M96 168 C72 180 56 214 58 260 C60 310 88 352 132 360 C180 368 216 334 218 280 C220 220 200 176 168 164 C146 156 118 158 96 168 Z" />
-      <ellipse cx="194" cy="132" rx="12" ry="34" />
-      <ellipse cx="170" cy="118" rx="13" ry="42" />
-      <ellipse cx="144" cy="108" rx="15" ry="50" />
-      <ellipse cx="116" cy="118" rx="14" ry="44" />
-      <ellipse cx="58" cy="214" rx="26" ry="38" />
-    </g>
+    <image
+      href={`${import.meta.env.BASE_URL}reflex/palm.jpg`}
+      x="0"
+      y="0"
+      width={VIEWBOX.hand.w}
+      height={VIEWBOX.hand.h}
+      preserveAspectRatio="xMidYMid meet"
+      pointerEvents="none"
+    />
   );
 }
 

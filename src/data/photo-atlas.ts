@@ -40,7 +40,7 @@ const HIDDEN: Record<string, string> = {
 const PLATE_LABELS: Record<string, AtlasLabel[]> = {
   hand: [
     { text: "wrist", x: 62, y: 14 },
-    { text: "thumb", x: 12, y: 58 },
+    { text: "thumb", x: 24, y: 64 },
   ],
   palm: [
     { text: "wrist crease", x: 74, y: 16 },
@@ -59,8 +59,8 @@ const PLATE_LABELS: Record<string, AtlasLabel[]> = {
     { text: "armpit crease", x: 22, y: 58 },
   ],
   knee: [
-    { text: "kneecap", x: 78, y: 44 },
-    { text: "shin", x: 28, y: 78 },
+    { text: "kneecap", x: 60, y: 32 },
+    { text: "shin", x: 48, y: 74 },
   ],
   popliteal: [
     { text: "knee crease", x: 74, y: 42 },
@@ -79,8 +79,8 @@ const PLATE_LABELS: Record<string, AtlasLabel[]> = {
     { text: "big toe", x: 14, y: 82 },
   ],
   sole: [
-    { text: "ball of the foot", x: 74, y: 28 },
-    { text: "heel", x: 70, y: 82 },
+    { text: "ball of the foot", x: 46, y: 30 },
+    { text: "heel", x: 48, y: 78 },
   ],
   face: [
     { text: "eyebrow", x: 22, y: 38 },
@@ -95,8 +95,8 @@ const PLATE_LABELS: Record<string, AtlasLabel[]> = {
     { text: "neck muscle", x: 78, y: 48 },
   ],
   abdomen: [
-    { text: "navel", x: 66, y: 52 },
-    { text: "midline", x: 36, y: 28 },
+    { text: "navel", x: 36, y: 48 },
+    { text: "midline", x: 40, y: 28 },
   ],
   chest: [
     { text: "notch", x: 64, y: 40 },
@@ -115,8 +115,8 @@ const PLATE_LABELS: Record<string, AtlasLabel[]> = {
     { text: "thigh", x: 70, y: 68 },
   ],
   vertex: [
-    { text: "anterior hairline", x: 70, y: 12 },
-    { text: "ear", x: 16, y: 50 },
+    { text: "anterior scalp", x: 50, y: 14 },
+    { text: "ear", x: 10, y: 63 },
   ],
 };
 
@@ -146,7 +146,7 @@ const PINS: Record<string, Pin> = {
     guide: { x1: 50, y1: 80, x2: 50, y2: 69, text: "2 cun" },
     labels: [{ text: "between tendons", x: 72, y: 64 }],
   },
-  pc8: { plate: "palm", x: 54, y: 46, labels: [{ text: "center of the palm", x: 72, y: 40 }] },
+  pc8: { plate: "palm", x: 52, y: 40, labels: [{ text: "center of the palm", x: 72, y: 36 }] },
   lu5: { plate: "arm", x: 42, y: 18, labels: [{ text: "thumb side of tendon", x: 22, y: 28 }] },
   lu7: {
     plate: "arm",
@@ -164,13 +164,13 @@ const PINS: Record<string, Pin> = {
   },
   st36: {
     plate: "knee",
-    x: 48,
-    y: 72,
-    guide: { x1: 58, y1: 56, x2: 48, y2: 72, text: "3 cun" },
-    labels: [{ text: "beside the shin", x: 22, y: 68 }],
+    x: 52,
+    y: 66,
+    guide: { x1: 60, y1: 48, x2: 52, y2: 66, text: "3 cun" },
+    labels: [{ text: "beside the shin", x: 30, y: 70 }],
   },
-  gb34: { plate: "knee", x: 42, y: 68, labels: [{ text: "below the outer knee", x: 18, y: 60 }] },
-  sp9: { plate: "knee", x: 64, y: 62, labels: [{ text: "inner knee hollow", x: 78, y: 54 }] },
+  gb34: { plate: "knee", x: 42, y: 62, labels: [{ text: "below the outer knee", x: 22, y: 58 }] },
+  sp9: { plate: "knee", x: 64, y: 52, labels: [{ text: "inner knee hollow", x: 78, y: 46 }] },
   sp6: {
     plate: "ankle-in",
     x: 50,
@@ -181,12 +181,12 @@ const PINS: Record<string, Pin> = {
   ki3: { plate: "ankle-in", x: 56, y: 66, labels: [{ text: "hollow", x: 74, y: 60 }] },
   ki1: { plate: "sole", x: 50, y: 34, labels: [{ text: "sole hollow", x: 72, y: 38 }] },
   bl40: { plate: "popliteal", x: 48, y: 46 },
-  bl60: { plate: "ankle-out", x: 52, y: 62, labels: [{ text: "behind the outer ankle", x: 24, y: 54 }] },
+  bl60: { plate: "ankle-out", x: 36, y: 54, labels: [{ text: "behind the outer ankle", x: 22, y: 48 }] },
   lv3: { plate: "foot", x: 34, y: 68, labels: [{ text: "groove", x: 52, y: 62 }] },
   yintang: { plate: "face", x: 50, y: 42 },
   li20: { plate: "face", x: 58, y: 59 },
   du26: { plate: "face", x: 50, y: 64, labels: [{ text: "philtrum", x: 70, y: 64 }] },
-  gb20: { plate: "side", x: 66, y: 70, labels: [{ text: "skull base", x: 80, y: 62 }] },
+  gb20: { plate: "side", x: 62, y: 64, labels: [{ text: "skull base", x: 78, y: 56 }] },
   gb21: { plate: "shoulder", x: 38, y: 14, labels: [{ text: "top of the shoulder muscle", x: 18, y: 24 }] },
   lu1: { plate: "chest", x: 78, y: 62, labels: [{ text: "under the outer collarbone", x: 22, y: 70 }] },
   ren17: {
@@ -214,13 +214,13 @@ const PINS: Record<string, Pin> = {
     y: 38,
     labels: [{ text: "level with the waist", x: 74, y: 32 }],
   },
-  du14: { plate: "back", x: 53, y: 17 },
+  du14: { plate: "back", x: 53, y: 10 },
   gb30: { plate: "hip", x: 42, y: 46, extra: " In the gluteal muscle, one-third of the way from the bony hip toward the tailbone. The shorts cover the exact spot." },
   bl36: { plate: "hip", x: 48, y: 62 },
   bl54: { plate: "hip", x: 55, y: 52 },
   gb29: { plate: "hip", x: 40, y: 36 },
-  du2: { plate: "hip", x: 50, y: 58 },
-  heding: { plate: "knee", x: 52, y: 32, extra: " At the midpoint of the top edge of the kneecap." },
+  du2: { plate: "hip", x: 58, y: 54, extra: " On the sacral midline, at the sacral hiatus. This photo is a side view, so the dot sits on the back of the glute as close as the frame allows. The cleft itself is not shown." },
+  heding: { plate: "knee", x: 60, y: 36, extra: " At the midpoint of the top edge of the kneecap." },
   "erjian-apex": { plate: "side", x: 58, y: 42, extra: " At the tip of the ear, the highest point of the pinna. Not LI2." },
   jianqian: { plate: "shoulder", x: 48, y: 32, extra: " On the front of the shoulder muscle, midway toward the armpit crease. One side is shown." },
   shiqizhui: {
@@ -250,25 +250,35 @@ const PINS: Record<string, Pin> = {
   bl65: { plate: "foot", x: 65, y: 70 },
   bl66: { plate: "foot", x: 66, y: 76 },
   lv7: { plate: "knee", x: 66, y: 66 },
-  ht1: { plate: "shoulder", x: 52, y: 62 },
+  ht1: { plate: "shoulder", x: 52, y: 56 },
   lu11: { plate: "hand", x: 18, y: 60 },
-  li1: { plate: "hand", x: 38, y: 82 },
+  li1: { plate: "hand", x: 38, y: 84 },
   li2: { plate: "hand", x: 40, y: 64 },
   li3: { plate: "hand", x: 40, y: 58 },
   li5: { plate: "hand", x: 40, y: 22 },
-  si1: { plate: "hand", x: 75, y: 64 },
-  si3: { plate: "hand", x: 74, y: 56 },
-  si4: { plate: "hand", x: 68, y: 42 },
-  si5: { plate: "hand", x: 62, y: 18 },
+  si1: { plate: "hand", x: 74, y: 72 },
+  si3: { plate: "hand", x: 75, y: 52 },
+  si4: { plate: "hand", x: 66, y: 28 },
+  si5: { plate: "hand", x: 66, y: 24 },
   si6: { plate: "hand", x: 58, y: 22 },
-  ht9: { plate: "hand", x: 74, y: 60 },
-  pc5: { plate: "hand", x: 48, y: 16 },
-  pc7: { plate: "hand", x: 48, y: 20 },
-  sj1: { plate: "hand", x: 65, y: 74 },
-  sj2: { plate: "hand", x: 66, y: 54 },
-  sj3: { plate: "hand", x: 66, y: 52 },
+  ht9: { plate: "hand", x: 70, y: 73 },
+  pc5: {
+    plate: "arm",
+    x: 50,
+    y: 64,
+    extra: " Three cun above the wrist crease, between the two central tendons. Same line as PC6, one cun closer to the elbow.",
+  },
+  pc7: { plate: "arm", x: 50, y: 80, labels: [{ text: "middle of the wrist crease", x: 74, y: 74 }] },
+  sj1: { plate: "hand", x: 64, y: 82 },
+  sj2: { plate: "hand", x: 64, y: 58 },
+  sj3: { plate: "hand", x: 60, y: 48 },
   sj4: { plate: "hand", x: 50, y: 18 },
-  sj7: { plate: "hand", x: 56, y: 18 },
+  sj7: {
+    plate: "arm",
+    x: 58,
+    y: 64,
+    extra: " Outer forearm, on the radial side of the ulna, level with SJ6. This photo shows the inner side — keep the same distance above the wrist crease, then roll the arm over.",
+  },
   ki5: { plate: "ankle-in", x: 46, y: 76 },
   bl9: { plate: "side", x: 70, y: 58, extra: " On the occipital scalp, 2.5 cun above the posterior hairline, 1.3 cun from the midline. One side is shown." },
   gb19: { plate: "side", x: 66, y: 64, extra: " On the occiput, directly above GB20, level with the upper border of the external occipital prominence." },
@@ -296,7 +306,7 @@ function at(x: number, y: number, bounds?: { x: [number, number]; y: [number, nu
 
 type Spot = { plate: string; x: number; y: number; guide?: AtlasGuide; extra?: string; labels?: AtlasLabel[] };
 
-const CROWN_NOTE = " Superior view of the crown, not a side profile. The line across the scalp joins the ear apices. A cun here is that person’s body inch.";
+const CROWN_NOTE = " Rear view of the crown. The ears sit lower in the frame than the top of the head. A cun here is that person’s body inch.";
 const CROWN_SIDE = " One side is marked. The other side is the same distance from the midline.";
 
 /** Vertex and nearby scalp points. Coordinates are percent on public/atlas/vertex.jpg. */
@@ -305,8 +315,8 @@ const CROWN: Record<string, Spot> = {
     plate: "vertex",
     x: 50,
     y: 48,
-    guide: { x1: 18, y1: 48, x2: 82, y2: 48, text: "ear apices" },
-    extra: CROWN_NOTE + " Du20 is the midline crossing of that ear-apex line, 5 cun behind the anterior hairline.",
+    guide: { x1: 18, y1: 48, x2: 82, y2: 48, text: "crown" },
+    extra: CROWN_NOTE + " Du20 is on the midline of the crown. In this rear view the ears sit lower in the frame than the top of the head.",
   },
   du21: { plate: "vertex", x: 50, y: 39, extra: CROWN_NOTE + " Du21 is 1.5 cun anterior to Du20, toward the hairline at the top of this photo." },
   du19: { plate: "vertex", x: 50, y: 57, extra: CROWN_NOTE + " Du19 is 1.5 cun posterior to Du20, toward the nape." },
@@ -327,7 +337,7 @@ type GroupFig = { dots: AtlasDot[]; note: string; plate?: string; guide?: AtlasG
 const GROUP_FIG: Record<string, GroupFig> = {
   sishencong: {
     plate: "vertex",
-    guide: { x1: 18, y1: 48, x2: 82, y2: 48, text: "ear apices" },
+    guide: { x1: 18, y1: 48, x2: 82, y2: 48, text: "crown" },
     note:
       " Superior view. Four extra points, one cun anterior, posterior, and to each side of Du20. The marks are spaced a little wider than one cun so each name can be read. Du20 in the center is the landmark, not one of the four.",
     dots: [
@@ -348,8 +358,8 @@ const GROUP_FIG: Record<string, GroupFig> = {
   zigong: {
     note: " Both sides are marked, about 3 cun lateral to the Ren3 level, on the lower abdomen above the waistband.",
     dots: [
-      { x: 38, y: 58, code: "Zigong", place: "above" },
-      { x: 64, y: 58, code: "Zigong", place: "above" },
+      { x: 33, y: 70, code: "Zigong", place: "above" },
+      { x: 69, y: 70, code: "Zigong", place: "above" },
     ],
   },
   taiyang: {
@@ -380,10 +390,10 @@ const GROUP_FIG: Record<string, GroupFig> = {
     plate: "palm",
     note: " Four creases on this palm, at the middle joint of the index, middle, ring, and little fingers. The other hand matches. Not the thumb.",
     dots: [
-      { x: 40, y: 82, code: "Index", place: "left" },
-      { x: 55, y: 84, code: "Middle", place: "below" },
-      { x: 66, y: 82, code: "Ring", place: "right" },
-      { x: 71, y: 80, code: "Little", place: "right" },
+      { x: 40, y: 83, code: "Index", place: "left" },
+      { x: 54, y: 84, code: "Middle", place: "below" },
+      { x: 66, y: 80, code: "Ring", place: "right" },
+      { x: 79, y: 73, code: "Little", place: "right" },
     ],
   },
   yaotongxue: {
@@ -398,8 +408,8 @@ const GROUP_FIG: Record<string, GroupFig> = {
     plate: "knee",
     note: " Both eyes of the knee, in the hollows beside the patellar ligament. The lateral eye is also ST35. The medial eye is the extra point.",
     dots: [
-      { x: 42, y: 48, code: "Lateral", place: "left" },
-      { x: 58, y: 46, code: "Medial", place: "right" },
+      { x: 52, y: 50, code: "Lateral", place: "left" },
+      { x: 70, y: 48, code: "Medial", place: "right" },
     ],
   },
   yaoyan: {
@@ -414,16 +424,16 @@ const GROUP_FIG: Record<string, GroupFig> = {
     plate: "back",
     note: " The full set is 34 points, 0.5 cun either side of the spine from T1 through L5. This crop shows the upper pairs. The row continues down the low back at the same distance from the midline.",
     dots: [
-      { x: 42, y: 26, code: "Jiaji", place: "left" },
-      { x: 58, y: 26, code: "", place: "right" },
-      { x: 42, y: 36, code: "", place: "left" },
-      { x: 58, y: 36, code: "", place: "right" },
-      { x: 42, y: 46, code: "", place: "left" },
-      { x: 58, y: 46, code: "", place: "right" },
-      { x: 42, y: 56, code: "", place: "left" },
-      { x: 58, y: 56, code: "", place: "right" },
-      { x: 42, y: 66, code: "", place: "left" },
-      { x: 58, y: 66, code: "", place: "right" },
+      { x: 47, y: 26, code: "Jiaji", place: "left" },
+      { x: 53, y: 26, code: "", place: "right" },
+      { x: 47, y: 36, code: "", place: "left" },
+      { x: 53, y: 36, code: "", place: "right" },
+      { x: 47, y: 46, code: "", place: "left" },
+      { x: 53, y: 46, code: "", place: "right" },
+      { x: 47, y: 56, code: "", place: "left" },
+      { x: 53, y: 56, code: "", place: "right" },
+      { x: 47, y: 66, code: "", place: "left" },
+      { x: 53, y: 66, code: "", place: "right" },
     ],
   },
 };
@@ -491,11 +501,11 @@ function hand(point: Point, loc: string): { x: number; y: number } {
   if (/2nd metacarpal/.test(loc)) return at(34, 46, box);
   if (/snuffbox/.test(loc)) return at(30, 22, box);
   if (/nail/.test(loc)) {
-    if (/thumb/.test(loc)) return at(28, 80, box);
-    if (/index/.test(loc)) return at(40, 86, box);
-    if (/middle/.test(loc)) return at(52, 96, box);
-    if (/ring|4th/.test(loc)) return at(62, 88, box);
-    return at(72, 78, box);
+    if (/thumb/.test(loc)) return at(18, 62, box);
+    if (/index/.test(loc)) return at(38, 84, box);
+    if (/middle/.test(loc)) return at(52, 88, box);
+    if (/ring|4th/.test(loc)) return at(64, 82, box);
+    return at(74, 72, box);
   }
   if (/5th metacarpal|ulnar border/.test(loc)) return at(70, 58, box);
   if (/wrist/.test(loc)) return at(/ulnar/.test(loc) ? 66 : 32, 18, box);
@@ -508,8 +518,8 @@ function hand(point: Point, loc: string): { x: number; y: number } {
 
 function palm(point: Point, loc: string): { x: number; y: number } {
   const box = { x: [22, 76] as [number, number], y: [16, 88] as [number, number] };
-  if (/2nd and 3rd/.test(loc) || point.id === "pc8") return at(54, 46, box);
-  if (/4th and 5th/.test(loc) || point.id === "ht8") return at(66, 52, box);
+  if (/2nd and 3rd/.test(loc) || point.id === "pc8") return at(52, 40, box);
+  if (/4th and 5th/.test(loc) || point.id === "ht8") return at(68, 46, box);
   if (/thenar|1st metacarpal/.test(loc)) return at(34, 40, box);
   if (/wrist/.test(loc)) return at(52, 18, box);
   return at(52, 48, box);
@@ -573,40 +583,40 @@ function shoulder(point: Point, loc: string): { x: number; y: number; extra?: st
 }
 
 function knee(point: Point, loc: string): { x: number; y: number; guide?: AtlasGuide } {
-  const box = { x: [34, 76] as [number, number], y: [12, 90] as [number, number] };
+  const box = { x: [34, 66] as [number, number], y: [12, 90] as [number, number] };
   const belowPat = num(loc, /(\d+(?:\.\d+)?) cun below the lower border of the patella/);
   const aboveMal = num(loc, /(\d+(?:\.\d+)?) cun superior to the tip of the (?:medial |lateral )?malleolus/);
   if (belowPat != null) {
     const fingers = /two finger/.test(loc) ? 2 : /finger-breadth/.test(loc) ? 1 : 0;
     const lateral = /lateral|fibula/.test(loc) || fingers > 0;
     const medial = /medial/.test(loc) && !lateral;
-    const x = fingers ? 50 - fingers * 4 : lateral ? 46 : medial ? 70 : 56;
-    const spot = at(x, 52 + belowPat * 3.4, box);
-    return { ...spot, guide: { x1: 58, y1: 52, x2: spot.x, y2: spot.y, text: `${belowPat} cun` } };
+    const x = fingers ? 52 : lateral ? 46 : medial ? 64 : 58;
+    const spot = at(x, 48 + belowPat * 5.5, box);
+    return { ...spot, guide: { x1: 60, y1: 48, x2: spot.x, y2: spot.y, text: `${belowPat} cun` } };
   }
   if (aboveMal != null) {
     const lateral = /lateral|fibula/.test(loc);
-    return { ...at(lateral ? 46 : 66, 56 + (16 - aboveMal) * 5.5, box) };
+    return { ...at(lateral ? 46 : 64, 56 + (16 - aboveMal) * 5.5, box) };
   }
-  if (/head of the fibula|fibular head/.test(loc)) return { ...at(40, 64, box) };
-  if (/medial condyle|medial end/.test(loc)) return { ...at(68, 58, box) };
+  if (/head of the fibula|fibular head/.test(loc)) return { ...at(42, 56, box) };
+  if (/medial condyle|medial end/.test(loc)) return { ...at(64, 52, box) };
   const proximalPat = num(loc, /(\d+(?:\.\d+)?) cun proximal to/);
   if (proximalPat != null && /patella/.test(loc)) {
     const lateral = /superolateral|lateral/.test(loc);
     const medial = /mediosuperior|medial|vastus medialis/.test(loc);
-    return { ...at(lateral ? 44 : medial ? 66 : 54, 50 - proximalPat * 3.2, box) };
+    return { ...at(lateral ? 48 : medial ? 64 : 58, 36 - proximalPat * 5.5, box) };
   }
-  if (/lateral to the patellar ligament/.test(loc)) return { ...at(44, 56, box) };
-  if (/patella/.test(loc)) return { ...at(58, 48, box) };
+  if (/lateral to the patellar ligament/.test(loc)) return { ...at(52, 50, box) };
+  if (/patella/.test(loc)) return { ...at(60, 40, box) };
   const cun = num(loc, /(\d+(?:\.\d+)?) cun/);
   const down = /inferior|distal|below/.test(loc);
   const up = /superior|proximal|above/.test(loc);
-  let y = /calf|gastrocnemius/.test(loc) ? 78 : /iliac|thigh|femur|epicondyle/.test(loc) ? 30 : 58;
-  if (cun != null && down) y = 56 + cun * 3;
-  else if (cun != null && up) y = 58 - cun * 3;
+  let y = /calf|gastrocnemius/.test(loc) ? 78 : /iliac|thigh|femur|epicondyle/.test(loc) ? 28 : 50;
+  if (cun != null && down) y = 48 + cun * 5.5;
+  else if (cun != null && up) y = 42 - cun * 5.5;
   const lateral = /lateral|fibula|fibular/.test(loc);
   const medial = /medial|tibia|achilles/.test(loc);
-  const x = /midline/.test(loc) ? 52 : lateral ? 42 : medial ? 66 : 52;
+  const x = /midline/.test(loc) ? 58 : lateral ? 46 : medial ? 64 : 56;
   return { ...at(x + ((point.order % 3) - 1) * 1.5, y, box) };
 }
 
@@ -720,14 +730,16 @@ function neck(point: Point, loc: string): { x: number; y: number; extra?: string
 }
 
 function abdomen(point: Point, loc: string): { x: number; y: number; guide?: AtlasGuide; extra?: string } {
-  const navel = { x: 51, y: 55 };
+  const navel = { x: 51, y: 52.5 };
   const cunV = 4.5;
   const cunH = 6.2;
+  if (/centre of the umbilicus|center of the umbilicus/.test(loc) || point.id === "ren8") {
+    return { x: navel.x, y: navel.y };
+  }
   let y = navel.y;
   let guide: AtlasGuide | undefined;
   const up = num(loc, /(\d+(?:\.\d+)?) cun superior to the umbilicus/);
   const down = num(loc, /(\d+(?:\.\d+)?) cun inferior to the umbilicus/);
-  if (/centre of the umbilicus|center of the umbilicus/.test(loc) || point.id === "ren8") y = navel.y;
   if (up != null) y = navel.y - up * cunV;
   if (down != null) y = navel.y + down * cunV;
   if (/lateral to ren2/.test(loc)) y = navel.y + 5 * cunV;
@@ -737,8 +749,11 @@ function abdomen(point: Point, loc: string): { x: number; y: number; guide?: Atl
   const midline = /midline/.test(loc) && lat == null;
   const x = midline ? navel.x : navel.x + (lat ?? 2) * cunH;
   let extra: string | undefined;
-  if (y > 73 || /pubic|inguinal|groin|symphysis/.test(loc)) {
-    y = Math.min(y, 73);
+  if (/pubic|inguinal|groin|symphysis/.test(loc)) {
+    y = 73;
+    extra = " Near the waistband. The clothing covers the pubic bone and groin, so the dot stays on the lower abdomen above the shorts.";
+  } else if (y > 73) {
+    y = 73;
     extra = " Near the waistband. The clothing covers the pubic bone and groin, so the dot stays on the lower abdomen above the shorts.";
   }
   const spot = at(x, y, { x: [28, 78], y: [16, 74] });
@@ -897,7 +912,7 @@ function nudgeShared(point: Point, plate: string, x: number, y: number) {
     }
   }
   const shift = sharedNudge.get(point.id);
-  if (!shift || plate === "vertex") return { x, y };
+  if (!shift || plate === "vertex" || point.id === "ren8") return { x, y };
   return { x: Math.min(92, Math.max(8, x + shift.x)), y: Math.min(92, Math.max(8, y + shift.y)) };
 }
 
