@@ -96,44 +96,17 @@ function RoutinePage() {
       <p className="mt-2 text-sm text-earth">Acupressure sequence</p>
       <h1 className="font-serif text-4xl leading-tight">{routine.title}</h1>
       <p className="mt-2 text-base leading-relaxed text-paper">{routine.aim}</p>
-      <p className="mt-3 rounded-2xl bg-panel px-4 py-3 text-sm leading-relaxed text-paper shadow-card">{ROUTINE_DISCLAIMER}</p>
+      <p className="mt-2 text-sm leading-relaxed text-faint">{ROUTINE_DISCLAIMER}</p>
       <p className="mt-3 text-sm text-faint">
         About {routineMinutes(routine)} min · {routine.steps.length} points · fingers only, no needles
       </p>
       <p className="mt-2 flex flex-wrap gap-1.5">
         {routine.tags.map((item) => (
-          <span key={item} className="rounded-full bg-panel px-2 py-0.5 text-xs text-earth">
+          <span key={item} className="rounded-full bg-panel px-2.5 py-1 text-xs text-earth">
             {tagLabel(item)}
           </span>
         ))}
       </p>
-
-      <h2 className="mt-8 font-serif text-2xl">The sequence</h2>
-      <ol className="mt-3 grid gap-3">
-        {routine.steps.map((item, index) => {
-          const linked = getPoint(item.pointId);
-          const spot = linked ? finding(linked) : undefined;
-          if (!linked || !spot) return null;
-          return (
-            <li key={`${item.pointId}-${index}`} className="rounded-2xl bg-panel px-4 py-4 shadow-card">
-              <p className="text-xs tracking-wide text-earth uppercase">Step {index + 1}</p>
-              <h3 className="mt-1 font-serif text-2xl leading-tight">
-                {linked.code} {linked.pinyin}
-              </h3>
-              <p className="mt-1 text-sm text-muted">{linked.english}</p>
-              <p className="mt-3 text-sm leading-relaxed text-paper">{spot.quick}</p>
-              <p className="mt-2 text-sm leading-relaxed text-muted">{item.how}</p>
-              <p className="mt-2 text-sm leading-relaxed text-faint">{item.tradition}</p>
-              {linked.safety !== "general" ? (
-                <p className={cn("mt-2 text-sm", linked.safety === "pregnancy" ? "text-fire" : "text-earth")}>{safetyLabel(linked.safety)}</p>
-              ) : null}
-              <Link to="/points/$pointId" params={{ pointId: linked.id }} className="mt-3 inline-flex min-h-11 items-center text-sm text-earth">
-                Open {linked.code} in the atlas
-              </Link>
-            </li>
-          );
-        })}
-      </ol>
 
       <div className="mt-6">
         <button
@@ -213,6 +186,36 @@ function RoutinePage() {
           </Link>
         </section>
       ) : null}
+
+      <h2 className="mt-8 font-serif text-2xl">The sequence</h2>
+      <ol className="mt-3 grid gap-3">
+        {routine.steps.map((item, index) => {
+          const linked = getPoint(item.pointId);
+          const spot = linked ? finding(linked) : undefined;
+          if (!linked || !spot) return null;
+          return (
+            <li key={`${item.pointId}-${index}`} className="rounded-2xl bg-panel px-4 py-4 shadow-card">
+              <p className="text-xs tracking-wide text-earth uppercase">Step {index + 1}</p>
+              <h3 className="mt-1 font-serif text-2xl leading-tight">
+                {linked.code} {linked.pinyin}
+              </h3>
+              <p className="mt-1 text-sm text-muted">{linked.english}</p>
+              <p className="mt-3 text-sm leading-relaxed text-paper">{spot.quick}</p>
+              <p className="mt-2 text-sm leading-relaxed text-muted">{item.how}</p>
+              <details className="mt-1">
+                <summary className="min-h-11 cursor-pointer list-none py-2 text-sm text-earth">Why this step is here</summary>
+                <p className="pb-1 text-sm leading-relaxed text-faint">{item.tradition}</p>
+              </details>
+              {linked.safety !== "general" ? (
+                <p className={cn("mt-2 text-sm", linked.safety === "pregnancy" ? "text-fire" : "text-earth")}>{safetyLabel(linked.safety)}</p>
+              ) : null}
+              <Link to="/points/$pointId" params={{ pointId: linked.id }} className="mt-3 inline-flex min-h-11 items-center text-sm text-earth">
+                Open {linked.code} in the atlas
+              </Link>
+            </li>
+          );
+        })}
+      </ol>
     </article>
   );
 }

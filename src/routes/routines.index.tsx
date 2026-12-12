@@ -31,7 +31,7 @@ function RoutinesPage() {
     <main>
       <p className="text-sm text-earth">Gentle pressure only</p>
       <h1 className="mt-1 font-serif text-4xl leading-tight">Acupressure Routines</h1>
-      <p className="mt-3 rounded-2xl bg-panel px-4 py-3 text-sm leading-relaxed text-paper shadow-card">{ROUTINE_DISCLAIMER}</p>
+      <p className="mt-2 text-sm leading-relaxed text-faint">{ROUTINE_DISCLAIMER}</p>
       <p className="mt-3 text-base leading-relaxed text-muted">
         Short sequences for learning. Each step is a point you can open in the atlas. Nothing here is a prescription.
       </p>

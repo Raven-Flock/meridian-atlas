@@ -112,16 +112,6 @@ function ExplorePage() {
             <span className="mt-1 text-sm text-muted">The ten Window of Heaven points, studied as gates between the head and the body.</span>
           </Link>
 
-          <Link to="/routines" className="mt-3 flex min-h-20 flex-col justify-center rounded-2xl bg-panel px-4 py-3 shadow-card">
-            <span className="text-base text-paper">Acupressure Routines</span>
-            <span className="mt-1 text-sm text-muted">Short learning sequences. Gentle pressure only. Not a treatment plan.</span>
-          </Link>
-
-          <Link to="/reflexology" className="mt-3 flex min-h-20 flex-col justify-center rounded-2xl bg-panel px-4 py-3 shadow-card">
-            <span className="text-base text-paper">Reflexology</span>
-            <span className="mt-1 text-sm text-muted">Foot and hand zone maps in the Western educational layout. A reference, not a treatment.</span>
-          </Link>
-
           <section className="mt-8">
             <SectionTitle
               aside={
@@ -133,7 +123,7 @@ function ExplorePage() {
               Acupressure Routines
             </SectionTitle>
             <div className="no-scrollbar flex gap-3 overflow-x-auto pb-1">
-              {ROUTINES.map((routine) => (
+              {ROUTINES.slice(0, 6).map((routine) => (
                 <Link key={routine.id} to="/routines/$routineId" params={{ routineId: routine.id }} className="w-56 shrink-0 rounded-2xl bg-panel p-4 shadow-card">
                   <ListChecks className="size-5 text-earth" />
                   <p className="mt-3 font-serif text-xl leading-tight">{routine.title}</p>

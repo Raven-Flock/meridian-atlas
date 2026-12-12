@@ -76,26 +76,7 @@ function ReflexologyPage() {
     <main>
       <p className="text-sm text-earth">Western educational layout</p>
       <h1 className="mt-1 font-serif text-4xl leading-tight">Reflexology</h1>
-      <p className="mt-3 rounded-2xl bg-panel px-4 py-3 text-sm leading-relaxed text-paper shadow-card">{REFLEX_DISCLAIMER}</p>
-      <p className="mt-3 text-sm leading-relaxed text-muted">{TRADITION_NOTE}</p>
-      <p className="mt-2 text-sm leading-relaxed text-faint">
-        Soles and palms only. No pressure instructions. Dorsal views are not in this edition.
-      </p>
-
-      <div className="mt-4">
-        <SearchField value={query} onChange={setQuery} placeholder="Search liver, spine, solar plexus…" />
-      </div>
-
-      <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by body system">
-        <FilterChip on={system == null} onClick={() => setSystem(null)}>
-          All systems
-        </FilterChip>
-        {SYSTEMS.map((item) => (
-          <FilterChip key={item.id} on={system === item.id} onClick={() => setSystem((current) => (current === item.id ? null : item.id))}>
-            {item.label}
-          </FilterChip>
-        ))}
-      </div>
+      <p className="mt-2 text-sm leading-relaxed text-faint">{REFLEX_DISCLAIMER}</p>
 
       <div className="mt-4 grid gap-2 sm:grid-cols-2">
         <Segment
@@ -134,23 +115,6 @@ function ReflexologyPage() {
         </p>
       </section>
 
-      {filtering ? (
-        <section className="mt-4" aria-live="polite">
-          <h2 className="font-serif text-2xl">{matched.length === 0 ? "No zones match" : `${matched.length} matching`}</h2>
-          {matched.length === 0 ? (
-            <p className="mt-2 text-sm leading-relaxed text-muted">Try an organ, a zone name, or a system such as digestion or spine.</p>
-          ) : (
-            <ul className="mt-3 grid gap-2">
-              {matched.map((zone) => (
-                <li key={zone.id}>
-                  <ZoneRow zoneId={zone.id} selected={zone.id === selectedId} onSelect={selectZone} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </section>
-      ) : null}
-
       <section className="mt-4" aria-live="polite">
         {selectedVisible && selected ? (
           <article className="rounded-3xl bg-panel p-5 shadow-card">
@@ -178,7 +142,6 @@ function ReflexologyPage() {
             <h3 className="mt-4 text-sm tracking-wide text-faint uppercase">Plain note</h3>
             <p className="mt-1 text-base leading-relaxed text-muted">{selected.note}</p>
             <p className="mt-4 text-sm font-semibold text-earth">{REFLEX_SHORT}</p>
-            <p className="mt-1 text-sm leading-relaxed text-faint">{REFLEX_DISCLAIMER}</p>
           </article>
         ) : (
           <p className="rounded-2xl bg-panel px-4 py-4 text-sm leading-relaxed text-muted shadow-card">
@@ -186,6 +149,47 @@ function ReflexologyPage() {
           </p>
         )}
       </section>
+
+      <div className="mt-6">
+        <SearchField value={query} onChange={setQuery} placeholder="Search liver, spine, solar plexus…" />
+      </div>
+
+      <div className="no-scrollbar mt-3 flex gap-2 overflow-x-auto pb-1" role="group" aria-label="Filter by body system">
+        <FilterChip on={system == null} onClick={() => setSystem(null)}>
+          All systems
+        </FilterChip>
+        {SYSTEMS.map((item) => (
+          <FilterChip key={item.id} on={system === item.id} onClick={() => setSystem((current) => (current === item.id ? null : item.id))}>
+            {item.label}
+          </FilterChip>
+        ))}
+      </div>
+
+      {filtering ? (
+        <section className="mt-4" aria-live="polite">
+          <h2 className="font-serif text-2xl">{matched.length === 0 ? "No zones match" : `${matched.length} matching`}</h2>
+          {matched.length === 0 ? (
+            <p className="mt-2 text-sm leading-relaxed text-muted">Try an organ, a zone name, or a system such as digestion or spine.</p>
+          ) : (
+            <ul className="mt-3 grid gap-2">
+              {matched.map((zone) => (
+                <li key={zone.id}>
+                  <ZoneRow zoneId={zone.id} selected={zone.id === selectedId} onSelect={selectZone} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
+      ) : null}
+
+      <details className="mt-4 rounded-2xl bg-panel px-4 py-3 shadow-card">
+        <summary className="min-h-11 cursor-pointer list-none py-2 text-base text-paper">About these maps</summary>
+        <div className="space-y-2 pb-2 text-sm leading-relaxed text-muted">
+          <p>{TRADITION_NOTE}</p>
+          <p>Soles and palms only. No pressure instructions. Dorsal views are not in this edition.</p>
+          <p>{REFLEX_DISCLAIMER}</p>
+        </div>
+      </details>
 
       <details className="mt-4 rounded-2xl bg-panel px-4 py-3 shadow-card">
         <summary className="min-h-11 cursor-pointer list-none py-2 text-base text-paper">

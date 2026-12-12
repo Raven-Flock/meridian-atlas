@@ -80,19 +80,21 @@ function PointPage() {
             Another way: <LinkedText text={place.alt} />
           </p>
         ) : null}
-        <div className="mt-4 border-t border-line pt-3">
-          <h3 className="text-xs tracking-wide text-faint uppercase">Chart language</h3>
-          <p className="mt-2 text-sm leading-relaxed text-paper">
-            Chart line: <LinkedText text={point.location} />
-          </p>
-          <p className="mt-2 text-sm leading-relaxed text-muted">Nearby: {point.nearby}</p>
-          <p className="mt-2 text-sm text-faint">
-            Dotted words open the{" "}
-            <Link to="/glossary" className="text-earth">
-              glossary
-            </Link>
-            . The drawing shows the area. The steps are the location.
-          </p>
+        <div className="mt-4 border-t border-line pt-1">
+          <details>
+            <summary className="min-h-11 cursor-pointer list-none py-2 text-sm text-muted">Chart language</summary>
+            <p className="pb-1 text-sm leading-relaxed text-paper">
+              Chart line: <LinkedText text={point.location} />
+            </p>
+            <p className="mt-2 pb-2 text-sm leading-relaxed text-muted">Nearby: {point.nearby}</p>
+            <p className="pb-2 text-sm text-faint">
+              Dotted words open the{" "}
+              <Link to="/glossary" className="text-earth">
+                glossary
+              </Link>
+              . The drawing shows the area. The steps are the location.
+            </p>
+          </details>
         </div>
       </Card>
 
@@ -133,9 +135,11 @@ function PointPage() {
         </Card>
       ) : null}
 
-      <section className="mt-4 rounded-3xl border border-fire/40 bg-panel px-4 py-4 shadow-card">
-        <p className="text-xs tracking-wide text-fire uppercase">Needling · licensed practice only</p>
-        <h2 className="mt-1 font-serif text-2xl">Needle depth and angle</h2>
+      <details className="mt-4 rounded-3xl border border-fire/40 bg-panel px-4 py-3 shadow-card">
+        <summary className="min-h-11 cursor-pointer list-none py-1">
+          <span className="block text-xs tracking-wide text-fire uppercase">Needling · licensed practice only</span>
+          <span className="mt-1 block font-serif text-2xl text-paper">Needle depth and angle</span>
+        </summary>
         <p className="mt-2 text-sm leading-relaxed text-muted">
           Classroom chart for students, the range schools usually print. A cun is that person’s body inch, not a ruler inch. Charts differ by a little. This is not a technique to copy, and it is not permission to needle yourself.
         </p>
@@ -144,8 +148,8 @@ function PointPage() {
         <h3 className="mt-4 text-xs tracking-wide text-faint uppercase">Angle</h3>
         <p className="mt-1 text-base leading-relaxed">{point.needleAngle}</p>
         <h3 className="mt-4 text-xs tracking-wide text-faint uppercase">Electroacupuncture</h3>
-        <p className="mt-1 text-base leading-relaxed">{ELECTRO_COPY[point.electro]}</p>
-      </section>
+        <p className="mt-1 pb-2 text-base leading-relaxed">{ELECTRO_COPY[point.electro]}</p>
+      </details>
 
       <Card kicker="Cautions" title="When to stop">
         {point.safety !== "general" ? (
@@ -158,8 +162,7 @@ function PointPage() {
 
       <Card kicker="Acupressure" title="Pressure, not a needle">
         <p className="text-base leading-relaxed text-paper">{point.press}</p>
-        <p className="mt-3 text-sm leading-relaxed text-earth">When not to press: {point.skip}</p>
-        <p className="mt-2 text-sm text-faint">About 30–90 seconds is the usual window, unless the step above is shorter. Stop if pain, dizziness, or anything unusual shows up.</p>
+        <p className="mt-2 text-sm text-faint">About 30–90 seconds is the usual window, unless the step above is shorter. Stop if pain, dizziness, or anything unusual shows up. The stop rules are in the section above.</p>
       </Card>
 
       <Card kicker="Technical notes" title="System">

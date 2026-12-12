@@ -11,7 +11,7 @@ const TABS = [
   { id: "herbs", to: "/herbs", label: "Herbs", icon: Leaf },
   { id: "systems", to: "/systems", label: "Systems", icon: Waypoints },
   { id: "routines", to: "/routines", label: "Routines", icon: ListChecks },
-  { id: "reflexology", to: "/reflexology", label: "Reflexology", icon: Footprints },
+  { id: "reflexology", to: "/reflexology", label: "Reflex", name: "Reflexology", icon: Footprints },
 ] as const;
 
 function tabFor(path: string) {
@@ -43,7 +43,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <Mark />
             <span className="min-w-0">
               <span className="block font-serif text-xl leading-none tracking-tight">Meridian Atlas</span>
-              <span className="mt-1 block text-xs leading-snug text-faint">Points, channels, herbs & reflexology</span>
+              <span className="mt-1 hidden text-xs leading-snug text-faint sm:block">Points, channels, herbs & reflexology</span>
             </span>
           </Link>
           <div className="flex items-center">
@@ -104,13 +104,14 @@ export function Shell({ children }: { children: ReactNode }) {
               <li key={tab.id} className="flex-1">
                 <Link
                   to={tab.to}
+                  aria-label={"name" in tab ? tab.name : tab.label}
                   aria-current={on ? "page" : undefined}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-1 px-1",
                     on ? "text-paper" : "text-faint",
                   )}
                 >
-                  <Icon className="size-5" strokeWidth={on ? 2.25 : 1.75} />
+                  <Icon className={cn("size-5", on && "text-earth")} strokeWidth={on ? 2.25 : 1.75} />
                   <span className="tab-label whitespace-nowrap">{tab.label}</span>
                 </Link>
               </li>
