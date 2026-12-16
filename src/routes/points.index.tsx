@@ -33,11 +33,11 @@ function PointsPage() {
       <p className="mt-2 text-base leading-relaxed text-muted">
         {filters.kind === "window"
           ? `Heavenly Gates. ${WINDOW_NOTE} Ten points.`
-          : "All 361 classical points on the twelve channels, Ren, and Du, plus extra points students meet often. Extras are labeled so they are not mistaken for channel points."}
+          : "361 classical points, 48 WHO extras, 20 Hong points, and Anmian and Jianqian marked non-standard. Search TE, LR, CV, or GV as well as the older codes."}
       </p>
       <div className="mt-4 flex gap-2">
         <div className="min-w-0 flex-1">
-          <SearchField value={filters.q} onChange={(q) => update({ q })} placeholder="Code, pinyin, region, symptom" />
+          <SearchField value={filters.q} onChange={(q) => update({ q })} placeholder="TE5, CV4, Zusanli, headache" />
         </div>
         <FilterButton count={count} onClick={() => setOpen(true)} />
       </div>

@@ -11,8 +11,14 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BrowseRouteImport } from './routes/browse'
+import { Route as CategoriesRouteImport } from './routes/categories'
+import { Route as ChangelogRouteImport } from './routes/changelog'
+import { Route as ClockRouteImport } from './routes/clock'
+import { Route as FinderRouteImport } from './routes/finder'
 import { Route as GlossaryRouteImport } from './routes/glossary'
+import { Route as MapRouteImport } from './routes/map'
 import { Route as ReflexologyRouteImport } from './routes/reflexology'
+import { Route as SafetyRouteImport } from './routes/safety'
 import { Route as SavedRouteImport } from './routes/saved'
 import { Route as HerbsIndexRouteImport } from './routes/herbs.index'
 import { Route as HerbsHerbIdRouteImport } from './routes/herbs.$herbId'
@@ -33,14 +39,44 @@ const BrowseRoute = BrowseRouteImport.update({
   path: '/browse',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CategoriesRoute = CategoriesRouteImport.update({
+  id: '/categories',
+  path: '/categories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChangelogRoute = ChangelogRouteImport.update({
+  id: '/changelog',
+  path: '/changelog',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ClockRoute = ClockRouteImport.update({
+  id: '/clock',
+  path: '/clock',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinderRoute = FinderRouteImport.update({
+  id: '/finder',
+  path: '/finder',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GlossaryRoute = GlossaryRouteImport.update({
   id: '/glossary',
   path: '/glossary',
   getParentRoute: () => rootRouteImport,
 } as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ReflexologyRoute = ReflexologyRouteImport.update({
   id: '/reflexology',
   path: '/reflexology',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SafetyRoute = SafetyRouteImport.update({
+  id: '/safety',
+  path: '/safety',
   getParentRoute: () => rootRouteImport,
 } as any)
 const SavedRoute = SavedRouteImport.update({
@@ -92,8 +128,14 @@ const SystemsSystemIdRoute = SystemsSystemIdRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
+  '/changelog': typeof ChangelogRoute
+  '/clock': typeof ClockRoute
+  '/finder': typeof FinderRoute
   '/glossary': typeof GlossaryRoute
+  '/map': typeof MapRoute
   '/reflexology': typeof ReflexologyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/herbs/$herbId': typeof HerbsHerbIdRoute
   '/points/$pointId': typeof PointsPointIdRoute
@@ -107,8 +149,14 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
+  '/changelog': typeof ChangelogRoute
+  '/clock': typeof ClockRoute
+  '/finder': typeof FinderRoute
   '/glossary': typeof GlossaryRoute
+  '/map': typeof MapRoute
   '/reflexology': typeof ReflexologyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/herbs/$herbId': typeof HerbsHerbIdRoute
   '/points/$pointId': typeof PointsPointIdRoute
@@ -123,8 +171,14 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/browse': typeof BrowseRoute
+  '/categories': typeof CategoriesRoute
+  '/changelog': typeof ChangelogRoute
+  '/clock': typeof ClockRoute
+  '/finder': typeof FinderRoute
   '/glossary': typeof GlossaryRoute
+  '/map': typeof MapRoute
   '/reflexology': typeof ReflexologyRoute
+  '/safety': typeof SafetyRoute
   '/saved': typeof SavedRoute
   '/herbs/$herbId': typeof HerbsHerbIdRoute
   '/points/$pointId': typeof PointsPointIdRoute
@@ -140,8 +194,14 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/browse'
+    | '/categories'
+    | '/changelog'
+    | '/clock'
+    | '/finder'
     | '/glossary'
+    | '/map'
     | '/reflexology'
+    | '/safety'
     | '/saved'
     | '/herbs/$herbId'
     | '/points/$pointId'
@@ -155,8 +215,14 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/browse'
+    | '/categories'
+    | '/changelog'
+    | '/clock'
+    | '/finder'
     | '/glossary'
+    | '/map'
     | '/reflexology'
+    | '/safety'
     | '/saved'
     | '/herbs/$herbId'
     | '/points/$pointId'
@@ -170,8 +236,14 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/browse'
+    | '/categories'
+    | '/changelog'
+    | '/clock'
+    | '/finder'
     | '/glossary'
+    | '/map'
     | '/reflexology'
+    | '/safety'
     | '/saved'
     | '/herbs/$herbId'
     | '/points/$pointId'
@@ -186,8 +258,14 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BrowseRoute: typeof BrowseRoute
+  CategoriesRoute: typeof CategoriesRoute
+  ChangelogRoute: typeof ChangelogRoute
+  ClockRoute: typeof ClockRoute
+  FinderRoute: typeof FinderRoute
   GlossaryRoute: typeof GlossaryRoute
+  MapRoute: typeof MapRoute
   ReflexologyRoute: typeof ReflexologyRoute
+  SafetyRoute: typeof SafetyRoute
   SavedRoute: typeof SavedRoute
   HerbsHerbIdRoute: typeof HerbsHerbIdRoute
   PointsPointIdRoute: typeof PointsPointIdRoute
@@ -215,6 +293,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof BrowseRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/categories': {
+      id: '/categories'
+      path: '/categories'
+      fullPath: '/categories'
+      preLoaderRoute: typeof CategoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/changelog': {
+      id: '/changelog'
+      path: '/changelog'
+      fullPath: '/changelog'
+      preLoaderRoute: typeof ChangelogRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/clock': {
+      id: '/clock'
+      path: '/clock'
+      fullPath: '/clock'
+      preLoaderRoute: typeof ClockRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finder': {
+      id: '/finder'
+      path: '/finder'
+      fullPath: '/finder'
+      preLoaderRoute: typeof FinderRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/glossary': {
       id: '/glossary'
       path: '/glossary'
@@ -222,11 +328,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof GlossaryRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/reflexology': {
       id: '/reflexology'
       path: '/reflexology'
       fullPath: '/reflexology'
       preLoaderRoute: typeof ReflexologyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/safety': {
+      id: '/safety'
+      path: '/safety'
+      fullPath: '/safety'
+      preLoaderRoute: typeof SafetyRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/saved': {
@@ -298,8 +418,14 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BrowseRoute: BrowseRoute,
+  CategoriesRoute: CategoriesRoute,
+  ChangelogRoute: ChangelogRoute,
+  ClockRoute: ClockRoute,
+  FinderRoute: FinderRoute,
   GlossaryRoute: GlossaryRoute,
+  MapRoute: MapRoute,
   ReflexologyRoute: ReflexologyRoute,
+  SafetyRoute: SafetyRoute,
   SavedRoute: SavedRoute,
   HerbsHerbIdRoute: HerbsHerbIdRoute,
   PointsPointIdRoute: PointsPointIdRoute,

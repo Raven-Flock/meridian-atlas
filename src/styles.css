@@ -4,21 +4,21 @@
   --font-sans: "Source Sans 3", "Segoe UI", sans-serif;
   --font-serif: "Newsreader", "Iowan Old Style", Georgia, serif;
 
-  --color-ink: #12110e;
-  --color-panel: #1c1a16;
-  --color-panel-2: #26231e;
-  --color-paper: #f4efe6;
-  --color-muted: #b7b0a4;
-  --color-faint: #8c867c;
-  --color-line: #3a352e;
-  --color-wood: #7d9a78;
-  --color-fire: #c45c4a;
-  --color-earth: #c4a15a;
-  --color-metal: #c5c6c1;
-  --color-water: #6d93ad;
+  --color-ink: #17201a;
+  --color-panel: #24302a;
+  --color-panel-2: #314038;
+  --color-paper: #f3eee4;
+  --color-muted: #c9d0c2;
+  --color-faint: #9aa594;
+  --color-line: #3f5344;
+  --color-wood: #8aa392;
+  --color-fire: #c4845c;
+  --color-earth: #c4845c;
+  --color-metal: #c9d0c2;
+  --color-water: #8aa392;
 
-  --shadow-card: 0 0 0 1px rgba(244, 239, 230, 0.08);
-  --shadow-card-hover: 0 0 0 1px rgba(244, 239, 230, 0.16);
+  --shadow-card: 0 0 0 1px rgba(243, 238, 228, 0.08);
+  --shadow-card-hover: 0 0 0 1px rgba(196, 132, 92, 0.45);
   --radius-card: 1.25rem;
 }
 

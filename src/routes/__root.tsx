@@ -13,7 +13,7 @@ export const Route = createRootRoute({
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: APP_NAME },
       { name: "description", content: "A calm field guide to acupuncture points, channels, Chinese herbs, and reflexology zones. Educational reference only." },
-      { name: "theme-color", content: "#12110e" },
+      { name: "theme-color", content: "#17201a" },
     ],
     links: [
       { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },

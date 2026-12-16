@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from "@tanstack/react-router";
-import { Ear, Leaf, ListChecks, MapPinned, Pentagon, PersonStanding, Route as RouteIcon } from "lucide-react";
+import { Clock3, Footprints, ListChecks, Map, MapPinned, ShieldAlert, Shapes, Waypoints } from "lucide-react";
 import { useState } from "react";
 import { BodyRegions } from "@/components/diagrams";
 import { HerbCard, PointCard, SearchField, SectionTitle } from "@/components/pieces";
@@ -16,13 +16,14 @@ export const Route = createFileRoute("/")({
   component: ExplorePage,
 });
 
-const CARDS = [
-  { dim: "region", title: "By body region", text: "Head, chest, hand, back, foot.", icon: PersonStanding },
-  { dim: "channel", title: "By meridian", text: "The twelve channels, Ren, and Du.", icon: RouteIcon },
-  { dim: "symptom", title: "By symptom or goal", text: "Pain, sleep, digestion, colds.", icon: MapPinned },
-  { dim: "element", title: "By element", text: "Wood, fire, earth, metal, water.", icon: Pentagon },
-  { dim: "action", title: "By herb action", text: "Release, clear, tonify, calm.", icon: Leaf },
-  { dim: "extra", title: "Extra systems", text: "Vessels, ear, scalp, extra points.", icon: Ear },
+const STUDY = [
+  { to: "/map", title: "Body map", text: "Front and back, by region.", icon: Map },
+  { to: "/finder", title: "Symptom finder", text: "A complaint, then the points textbooks name.", icon: MapPinned },
+  { to: "/clock", title: "Organ clock", text: "Twelve watches, and how qi is drawn.", icon: Clock3 },
+  { to: "/categories", title: "Categories", text: "Yuan, luo, xi, five-shu, mu and shu.", icon: Shapes },
+  { to: "/safety", title: "Safety badges", text: "Lung, artery, eye, medulla, pregnancy.", icon: ShieldAlert },
+  { to: "/reflexology", title: "Reflex zones", text: "Soles and palms, lined up with the photos.", icon: Footprints },
+  { to: "/systems", title: "Channels", text: "Pathways, elements, and the eight vessels.", icon: Waypoints },
 ] as const;
 
 function ExplorePage() {
@@ -40,9 +41,9 @@ function ExplorePage() {
   return (
     <main>
       <p className="text-sm text-earth">Educational field guide</p>
-      <h1 className="mt-1 max-w-sm font-serif text-4xl leading-tight">Find a point, a channel, an herb, or a reflex zone.</h1>
+      <h1 className="mt-1 max-w-sm font-serif text-4xl leading-tight">The points, the channels, and the cautions.</h1>
       <p className="mt-2 max-w-md text-base leading-relaxed text-muted">
-        Traditional language, in plain words. Pressure only. Nothing here is a diagnosis.
+        361 classical points, 48 WHO extras, and 20 Hong points. Search TE5 or CV4 the same as SJ5 or Ren4. Educational only.
       </p>
       <div className="mt-4">
         <SearchField value={draft} onChange={commit} placeholder="Search LI4, Zusanli, headache, mint…" />
@@ -84,12 +85,14 @@ function ExplorePage() {
           </div>
 
           <section className="mt-8">
-            <SectionTitle>Start from a question</SectionTitle>
+            <SectionTitle aside={<Link to="/changelog" className="inline-flex min-h-11 items-center text-sm text-earth">Changelog</Link>}>
+              Start from a question
+            </SectionTitle>
             <div className="grid gap-3 sm:grid-cols-2">
-              {CARDS.map((card) => {
+              {STUDY.map((card) => {
                 const Icon = card.icon;
                 return (
-                  <Link key={card.dim} to="/browse" search={{ dim: card.dim }} className="flex min-h-20 gap-3 rounded-2xl bg-panel p-4 shadow-card">
+                  <Link key={card.to} to={card.to} className="flex min-h-20 gap-3 rounded-2xl bg-panel p-4 shadow-card">
                     <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-panel-2 text-earth">
                       <Icon className="size-5" />
                     </span>

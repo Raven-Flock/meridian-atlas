@@ -73,6 +73,18 @@ export type HerbActionId =
 export type NatureId = "hot" | "warm" | "neutral" | "cool" | "cold";
 export type FlavorId = "acrid" | "bitter" | "sweet" | "sour" | "salty" | "bland" | "astringent";
 
+export type CautionFlag =
+  | "pregnancy"
+  | "pneumothorax"
+  | "artery"
+  | "eye"
+  | "medulla"
+  | "fontanelle"
+  | "landmark"
+  | "perineum";
+
+export type StandardId = "classical" | "who-extra" | "hong" | "nonstandard";
+
 export type Point = {
   id: string;
   code: string;
@@ -99,6 +111,12 @@ export type Point = {
   electro: ElectroId;
   herbIds: string[];
   tags: string[];
+  /** Library count from the acupuntura.com atlas index, when a figure was checked. Not a promise of benefit. */
+  studies?: number;
+  /** Short educational note: evidence index, pairing, or audit correction. */
+  evidence?: string;
+  flags?: CautionFlag[];
+  standard?: StandardId;
 };
 
 export type Channel = {

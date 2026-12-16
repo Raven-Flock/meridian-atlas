@@ -2,6 +2,7 @@ import { Link } from "@tanstack/react-router";
 import { PointThumb } from "@/components/locate-figure";
 import { Bookmark, ChevronLeft, Search, X } from "lucide-react";
 import { useState, type ReactNode } from "react";
+import { atlasCode } from "@/data/atlas";
 import { getChannel } from "@/data/channels";
 import { herbPlain } from "@/data/herb-plain";
 import { ELEMENT_BG, ELEMENT_BORDER, ELEMENT_TEXT, kindLabel, safetyLabel } from "@/data/labels";
@@ -53,13 +54,15 @@ export function PointCard({ point, figure = false }: { point: Point; figure?: bo
       {figure ? <PointThumb point={point} /> : null}
       <div className="min-w-0 flex-1">
         <div className="flex items-baseline justify-between gap-3">
-          <span className="font-serif text-2xl leading-none">{point.code}</span>
+          <span className="font-serif text-2xl leading-none">{atlasCode(point.code)}</span>
           <span className={cn("text-sm", element ? ELEMENT_TEXT[element] : "text-faint")}>{channel?.name ?? "Extra"}</span>
         </div>
         <p className="mt-1 text-base text-paper">{point.english}</p>
         <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{point.summary}</p>
-        {point.safety !== "general" ? (
-          <p className={cn("mt-2 text-xs", point.safety === "pregnancy" ? "text-fire" : "text-earth")}>{safetyLabel(point.safety)}</p>
+        {point.flags && point.flags.length > 0 ? (
+          <p className="mt-2 text-xs text-earth">{point.flags.length === 1 ? "Caution badge" : `${point.flags.length} caution badges`}</p>
+        ) : point.safety !== "general" ? (
+          <p className={cn("mt-2 text-xs", point.safety === "pregnancy" ? "text-earth" : "text-earth")}>{safetyLabel(point.safety)}</p>
         ) : null}
       </div>
     </Link>

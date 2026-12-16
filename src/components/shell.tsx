@@ -1,5 +1,5 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Bookmark, BookOpen, Compass, Footprints, Leaf, ListChecks, MapPinned, Waypoints } from "lucide-react";
+import { Bookmark, BookOpen, Compass, Leaf, MapPinned, PersonStanding, Waypoints } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { DISCLAIMER } from "@/data/labels";
 import { acceptDisclaimer, useSaved } from "@/lib/saved";
@@ -8,18 +8,16 @@ import { cn } from "@/lib/cn";
 const TABS = [
   { id: "explore", to: "/", label: "Explore", icon: Compass },
   { id: "points", to: "/points", label: "Points", icon: MapPinned },
+  { id: "map", to: "/map", label: "Map", icon: PersonStanding },
+  { id: "clock", to: "/clock", label: "Clock", icon: Waypoints },
   { id: "herbs", to: "/herbs", label: "Herbs", icon: Leaf },
-  { id: "systems", to: "/systems", label: "Systems", icon: Waypoints },
-  { id: "routines", to: "/routines", label: "Routines", icon: ListChecks },
-  { id: "reflexology", to: "/reflexology", label: "Reflex", name: "Reflexology", icon: Footprints },
 ] as const;
 
 function tabFor(path: string) {
   if (path.startsWith("/points")) return "points";
+  if (path.startsWith("/map") || path.startsWith("/finder") || path.startsWith("/safety")) return "map";
+  if (path.startsWith("/clock") || path.startsWith("/categories") || path.startsWith("/systems")) return "clock";
   if (path.startsWith("/herbs")) return "herbs";
-  if (path.startsWith("/systems")) return "systems";
-  if (path.startsWith("/routines")) return "routines";
-  if (path.startsWith("/reflexology")) return "reflexology";
   return "explore";
 }
 
@@ -43,7 +41,7 @@ export function Shell({ children }: { children: ReactNode }) {
             <Mark />
             <span className="min-w-0">
               <span className="block font-serif text-xl leading-none tracking-tight">Meridian Atlas</span>
-              <span className="mt-1 hidden text-xs leading-snug text-faint sm:block">Points, channels, herbs & reflexology</span>
+              <span className="mt-1 hidden text-xs leading-snug text-faint sm:block">A field guide to the points</span>
             </span>
           </Link>
           <div className="flex items-center">
@@ -104,7 +102,7 @@ export function Shell({ children }: { children: ReactNode }) {
               <li key={tab.id} className="flex-1">
                 <Link
                   to={tab.to}
-                  aria-label={"name" in tab ? tab.name : tab.label}
+                  aria-label={tab.label}
                   aria-current={on ? "page" : undefined}
                   className={cn(
                     "flex min-h-14 flex-col items-center justify-center gap-1 px-1",

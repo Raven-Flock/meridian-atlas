@@ -3,8 +3,10 @@ import { useEffect, type ReactNode } from "react";
 import { BackLink, HerbCard, PointCard, RoleLine, SavePointButton } from "@/components/pieces";
 import { LinkedText } from "@/components/linked-text";
 import { PointFigureButton } from "@/components/locate-figure";
+import { atlasCode } from "@/data/atlas";
 import { finding } from "@/data/locate";
 import { ELECTRO_COPY, emptyPointFilters, getPoint, herbsForPoint, relatedPoints } from "@/data/catalog";
+import { FLAG_LABEL, STANDARD_LABEL } from "@/data/flags";
 import { ELEMENT_TEXT, regionLabel, safetyLabel, symptomLabel, WINDOW_NOTE } from "@/data/labels";
 import { getChannel } from "@/data/channels";
 import { tonedPinyin } from "@/data/tones";
@@ -40,8 +42,8 @@ function PointPage() {
   const related = relatedPoints(point);
   const element = channel?.element;
   const place = finding(point);
-  const extra = point.channelId === "extra" || point.kinds.includes("extra");
   const spoken = tonedPinyin(point.id) ?? point.pinyin;
+  const shown = atlasCode(point.code);
 
   return (
     <article>
@@ -49,18 +51,28 @@ function PointPage() {
       <header className="mt-3">
         <div className="flex items-start justify-between gap-3">
           <p className={cn("text-sm", element ? ELEMENT_TEXT[element] : "text-earth")}>
-            {extra ? "Extra point · not one of the 361" : `Classical · ${channel?.code ?? ""} ${point.order} of ${channel?.classicalCount ?? ""}`}
+            {STANDARD_LABEL[point.standard ?? "classical"]}
+            {point.standard === "classical" ? ` · ${channel?.code ?? ""} ${point.order} of ${channel?.classicalCount ?? ""}` : ""}
+            {shown !== point.code ? ` · also ${point.code}` : ""}
           </p>
           <SavePointButton id={point.id} />
         </div>
-        <h1 className="mt-2 font-serif text-5xl leading-none tracking-tight">{point.code}</h1>
+        <h1 className="mt-2 font-serif text-5xl leading-none tracking-tight">{shown}</h1>
         <p className="mt-2 font-serif text-2xl leading-snug">
           {point.hanzi} · {spoken}
         </p>
         <p className="mt-1 text-lg text-muted">{point.english}</p>
         <p className="mt-2 text-sm text-faint">{channel?.name ?? "Extra"}{point.kinds.includes("extra") && point.channelId !== "extra" ? " · Extra point" : ""}</p>
-        {point.safety !== "general" ? (
-          <p className={cn("mt-3 text-sm", point.safety === "pregnancy" ? "text-fire" : "text-earth")}>{safetyLabel(point.safety)}</p>
+        {point.flags && point.flags.length > 0 ? (
+          <ul className="mt-3 flex flex-wrap gap-2">
+            {point.flags.map((flag) => (
+              <li key={flag} className="rounded-full bg-panel-2 px-3 py-1 text-xs text-earth">
+                {FLAG_LABEL[flag]}
+              </li>
+            ))}
+          </ul>
+        ) : point.safety !== "general" ? (
+          <p className="mt-3 text-sm text-earth">{safetyLabel(point.safety)}</p>
         ) : null}
       </header>
 
@@ -150,6 +162,13 @@ function PointPage() {
         <h3 className="mt-4 text-xs tracking-wide text-faint uppercase">Electroacupuncture</h3>
         <p className="mt-1 pb-2 text-base leading-relaxed">{ELECTRO_COPY[point.electro]}</p>
       </details>
+
+      {point.evidence || point.studies ? (
+        <Card kicker="Library index" title="What has been counted">
+          {point.studies ? <p className="font-serif text-3xl text-paper">{point.studies} studies</p> : null}
+          <p className="mt-2 text-sm leading-relaxed text-muted">{point.evidence ?? "A library count from the reference atlas. It is not a promise that the point treats anything."}</p>
+        </Card>
+      ) : null}
 
       <Card kicker="Cautions" title="When to stop">
         {point.safety !== "general" ? (

@@ -1,22 +1,33 @@
+import { CHANNEL_CODE_ALIASES, codeAliases } from "./atlas";
 import { CHANNELS, CHANNEL_ORDER, getChannel } from "./channels";
+import { enrichPoints } from "./enrich";
 import { herbPlain } from "./herb-plain";
 import { HERBS } from "./herbs";
 import { actionLabel, elementLabel, kindLabel, regionLabel, symptomLabel } from "./labels";
 import { FILL_POINTS } from "./points-fill";
+import { HONG_POINTS } from "./points-hong";
 import { LOWER_POINTS } from "./points-lower";
 import { REST_POINTS } from "./points-rest";
 import { EXTRA_POINTS } from "./points-extra";
+import { WHO_POINTS } from "./points-who";
 import { UPPER_POINTS } from "./points-upper";
 import { getRoutine, ROUTINES } from "./routines";
 import { tonedPinyin } from "./tones";
 import type { ElectroId, Herb, HerbFilters, Point, PointFilters } from "./types";
 
 /**
- * All shipped points. To add a classical point, put it in the file for its
- * channel (upper arm, lower/back, or ren-du-extra) with the right `order`.
- * Keep the id stable: saves and links use it.
+ * All shipped points. Ids stay stable for saves and links.
+ * Display codes follow the atlas crosswalk (SJ→TE, LV→LR, Ren→CV, Du→GV).
  */
-export const POINTS: Point[] = [...UPPER_POINTS, ...LOWER_POINTS, ...REST_POINTS, ...FILL_POINTS, ...EXTRA_POINTS];
+export const POINTS: Point[] = enrichPoints([
+  ...UPPER_POINTS,
+  ...LOWER_POINTS,
+  ...REST_POINTS,
+  ...FILL_POINTS,
+  ...EXTRA_POINTS,
+  ...WHO_POINTS,
+  ...HONG_POINTS,
+]);
 
 export { CHANNELS, HERBS, ROUTINES, getChannel, getRoutine };
 
@@ -94,6 +105,11 @@ function pointBlob(point: Point) {
       point.nearby,
       point.roles.join(" "),
       point.tags.join(" "),
+      point.evidence ?? "",
+      point.flags?.join(" ") ?? "",
+      point.standard ?? "",
+      codeAliases(point.code).join(" "),
+      CHANNEL_CODE_ALIASES[point.channelId] ?? "",
       point.symptoms.map(symptomLabel).join(" "),
       regionLabel(point.region),
       channel?.name ?? "",
