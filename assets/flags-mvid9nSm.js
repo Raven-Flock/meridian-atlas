@@ -1,0 +1,1 @@
+var e={pregnancy:`Pregnancy caution`,pneumothorax:`Lung risk`,artery:`Artery nearby`,eye:`Eye`,medulla:`Medulla — critical`,fontanelle:`Open fontanelle`,landmark:`Landmark only`,perineum:`Not a self-care site`},t={classical:`Classical`,"who-extra":`WHO extra`,hong:`Hong series`,nonstandard:`Non-standard`};export{t as n,e as t};
