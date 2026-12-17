@@ -1,5 +1,5 @@
 import type { Point } from "./types";
-import { POINTS } from "./catalog";
+import { COORD } from "./photo-coords";
 
 export type AtlasLabel = { text: string; x: number; y: number };
 export type AtlasGuide = { x1: number; y1: number; x2: number; y2: number; text: string };
@@ -337,112 +337,163 @@ type GroupFig = { dots: AtlasDot[]; note: string; plate?: string; guide?: AtlasG
 const GROUP_FIG: Record<string, GroupFig> = {
   sishencong: {
     plate: "vertex",
-    guide: { x1: 18, y1: 48, x2: 82, y2: 48, text: "crown" },
+    guide: { x1: 18, y1: 36, x2: 82, y2: 36, text: "crown" },
     note:
-      " Superior view. Four extra points, one cun anterior, posterior, and to each side of Du20. The marks are spaced a little wider than one cun so each name can be read. Du20 in the center is the landmark, not one of the four.",
+      " Rear view of the crown. Four extra points, one cun anterior, posterior, and to each side of Du20. Du20 in the center is the landmark, not one of the four.",
     dots: [
-      { x: 50, y: 34, code: "Anterior", place: "above" },
-      { x: 50, y: 62, code: "Posterior", place: "below" },
-      { x: 40, y: 48, code: "Left", place: "left" },
-      { x: 66, y: 48, code: "Right", place: "right" },
-      { x: 50, y: 48, code: "Du20", place: "below" },
+      { x: 50, y: 31, code: "Anterior", place: "above" },
+      { x: 50, y: 41, code: "Posterior", place: "below" },
+      { x: 41, y: 36, code: "Left", place: "left" },
+      { x: 59, y: 36, code: "Right", place: "right" },
+      { x: 50, y: 36, code: "Du20", place: "right" },
     ],
   },
   dingchuan: {
-    note: " Both sides are marked, about half a thumb-width lateral to the big vertebra at the base of the neck.",
+    plate: "back",
+    note: " Both sides are marked, 0.5 cun lateral to the big vertebra at the base of the neck.",
     dots: [
-      { x: 43, y: 24, code: "Dingchuan", place: "left" },
-      { x: 57, y: 24, code: "Dingchuan", place: "right" },
+      { x: 48.3, y: 16, code: "Dingchuan", place: "left" },
+      { x: 51.7, y: 16, code: "Dingchuan", place: "right" },
     ],
   },
   zigong: {
-    note: " Both sides are marked, about 3 cun lateral to the Ren3 level, on the lower abdomen above the waistband.",
+    plate: "abdomen",
+    note: " Both sides are marked, 3 cun lateral to Ren3, on the lower abdomen.",
     dots: [
-      { x: 33, y: 70, code: "Zigong", place: "above" },
-      { x: 69, y: 70, code: "Zigong", place: "above" },
+      { x: 37, y: 73.6, code: "Zigong", place: "above" },
+      { x: 65, y: 73.6, code: "Zigong", place: "above" },
     ],
   },
   taiyang: {
+    plate: "side",
     note: " This view shows one temple. The other temple has the same hollow, about 1 cun behind the midpoint of the outer eyebrow and the outer corner of the eye.",
-    dots: [{ x: 18, y: 52, code: "Taiyang", place: "above" }],
+    dots: [{ x: 26, y: 40, code: "Taiyang", place: "above" }],
   },
   baxie: {
     plate: "hand",
     note: " Four webs on this hand, where the red and white skin meet when the fist is loose. The other hand matches. Eight points in the full set.",
     dots: [
-      { x: 32, y: 42, code: "1–2", place: "left" },
-      { x: 48, y: 50, code: "2–3", place: "above" },
-      { x: 58, y: 48, code: "3–4", place: "above" },
-      { x: 70, y: 46, code: "4–5", place: "right" },
+      { x: 32, y: 47, code: "1–2", place: "left" },
+      { x: 46, y: 59, code: "2–3", place: "below" },
+      { x: 55, y: 58, code: "3–4", place: "below" },
+      { x: 63, y: 57, code: "4–5", place: "right" },
     ],
   },
   bafeng: {
     plate: "foot",
     note: " Four webs on this foot, at the red and white skin. The other foot matches. Eight points in the full set.",
     dots: [
-      { x: 35, y: 79, code: "1–2", place: "left" },
-      { x: 45, y: 76, code: "2–3", place: "below" },
-      { x: 53, y: 73, code: "3–4", place: "below" },
-      { x: 62, y: 73, code: "4–5", place: "right" },
+      { x: 32, y: 76, code: "1–2", place: "left" },
+      { x: 42, y: 78, code: "2–3", place: "below" },
+      { x: 50, y: 76, code: "3–4", place: "below" },
+      { x: 58, y: 74, code: "4–5", place: "right" },
     ],
   },
   sifeng: {
     plate: "palm",
     note: " Four creases on this palm, at the middle joint of the index, middle, ring, and little fingers. The other hand matches. Not the thumb.",
     dots: [
-      { x: 40, y: 83, code: "Index", place: "left" },
-      { x: 54, y: 84, code: "Middle", place: "below" },
-      { x: 66, y: 80, code: "Ring", place: "right" },
-      { x: 79, y: 73, code: "Little", place: "right" },
+      { x: 41, y: 83, code: "Index", place: "left" },
+      { x: 53, y: 86, code: "Middle", place: "below" },
+      { x: 64, y: 83, code: "Ring", place: "right" },
+      { x: 73, y: 83, code: "Little", place: "right" },
     ],
   },
   yaotongxue: {
     plate: "hand",
-    note: " Both points of the pair, on the back of the hand between the metacarpal bones, closer to the wrist than the webs.",
+    note: " Both points of the pair, on the back of the hand between the metacarpal bones.",
     dots: [
-      { x: 40, y: 38, code: "2–3", place: "left" },
-      { x: 62, y: 40, code: "4–5", place: "right" },
+      { x: 46, y: 40, code: "2–3", place: "left" },
+      { x: 62, y: 38, code: "4–5", place: "right" },
     ],
   },
   xiyan: {
     plate: "knee",
     note: " Both eyes of the knee, in the hollows beside the patellar ligament. The lateral eye is also ST35. The medial eye is the extra point.",
     dots: [
-      { x: 52, y: 50, code: "Lateral", place: "left" },
-      { x: 70, y: 48, code: "Medial", place: "right" },
+      { x: 62, y: 52, code: "Lateral", place: "right" },
+      { x: 46, y: 52, code: "Medial", place: "left" },
     ],
   },
   yaoyan: {
     plate: "low-back",
-    note: " Both waist eyes, about 3.5 cun lateral to the lower border of L4. Clothing may cover the exact dimple. Count out from the spine.",
+    note: " Both waist eyes, about 3.5 cun lateral to the lower border of L4.",
     dots: [
-      { x: 36, y: 46, code: "Yaoyan", place: "above" },
-      { x: 64, y: 46, code: "Yaoyan", place: "above" },
+      { x: 43, y: 51, code: "Yaoyan", place: "above" },
+      { x: 57, y: 51, code: "Yaoyan", place: "above" },
     ],
   },
   jiaji: {
     plate: "back",
     note: " The full set is 34 points, 0.5 cun either side of the spine from T1 through L5. This crop shows the upper pairs. The row continues down the low back at the same distance from the midline.",
     dots: [
-      { x: 47, y: 26, code: "Jiaji", place: "left" },
-      { x: 53, y: 26, code: "", place: "right" },
-      { x: 47, y: 36, code: "", place: "left" },
-      { x: 53, y: 36, code: "", place: "right" },
-      { x: 47, y: 46, code: "", place: "left" },
-      { x: 53, y: 46, code: "", place: "right" },
-      { x: 47, y: 56, code: "", place: "left" },
-      { x: 53, y: 56, code: "", place: "right" },
-      { x: 47, y: 66, code: "", place: "left" },
-      { x: 53, y: 66, code: "", place: "right" },
+      { x: 48.3, y: 21, code: "Jiaji", place: "left" },
+      { x: 51.7, y: 21, code: "", place: "right" },
+      { x: 48.3, y: 27, code: "", place: "left" },
+      { x: 51.7, y: 27, code: "", place: "right" },
+      { x: 48.3, y: 32, code: "", place: "left" },
+      { x: 51.7, y: 32, code: "", place: "right" },
+      { x: 48.3, y: 37, code: "", place: "left" },
+      { x: 51.7, y: 37, code: "", place: "right" },
+      { x: 48.3, y: 43, code: "", place: "left" },
+      { x: 51.7, y: 43, code: "", place: "right" },
+      { x: 48.3, y: 48, code: "", place: "left" },
+      { x: 51.7, y: 48, code: "", place: "right" },
+      { x: 48.3, y: 54, code: "", place: "left" },
+      { x: 51.7, y: 54, code: "", place: "right" },
+    ],
+  },
+  "ex-ue11": {
+    plate: "hand",
+    note: " The ten fingertips. This hand shows five. The other hand matches. Each mark is the center of a fingertip.",
+    dots: [
+      { x: 18, y: 61, code: "Thumb", place: "left" },
+      { x: 41, y: 82, code: "Index", place: "left" },
+      { x: 51, y: 83, code: "Middle", place: "below" },
+      { x: 60, y: 80, code: "Ring", place: "right" },
+      { x: 66, y: 73, code: "Little", place: "right" },
+    ],
+  },
+  "ex-le12": {
+    plate: "foot",
+    note: " The ten toe tips. This foot shows five. The other foot matches.",
+    dots: [
+      { x: 26, y: 84, code: "1", place: "left" },
+      { x: 39, y: 84, code: "2", place: "below" },
+      { x: 48, y: 85, code: "3", place: "below" },
+      { x: 57, y: 81, code: "4", place: "right" },
+      { x: 62, y: 77, code: "5", place: "right" },
+    ],
+  },
+  hp3: {
+    plate: "arm",
+    note: " A pair, level with PC6. One sits radial to the flexor carpi radialis tendon. The other sits ulnar to the flexor carpi ulnaris tendon.",
+    dots: [
+      { x: 44, y: 74, code: "Radial", place: "left" },
+      { x: 62, y: 74, code: "Ulnar", place: "right" },
+    ],
+  },
+  "ex-le1": {
+    plate: "hip",
+    note: " A pair, 1.5 cun to either side of ST34, just above the knee. This outer-thigh photo shows the lateral site clearly. The medial site is on the front of the thigh, around the corner.",
+    dots: [
+      { x: 46, y: 80, code: "Lateral", place: "right" },
+      { x: 36, y: 80, code: "Medial", place: "left" },
+    ],
+  },
+  hp17: {
+    plate: "hip",
+    note: " A pair, about 4 cun above the knee. One on the outer thigh, one on the inner thigh. The inner site is placed on the front edge of this outer-thigh photo.",
+    dots: [
+      { x: 44, y: 76, code: "Lateral", place: "right" },
+      { x: 34, y: 74, code: "Medial", place: "left" },
     ],
   },
 };
 
 function place(point: Point, loc: string): Spot {
-  const crown = CROWN[point.id];
-  if (crown) return crown;
-  const pin = PINS[point.id];
-  if (pin) return pin;
+  const fixed = COORD[point.id];
+  if (fixed) return fixed;
   if (/sole|plantar/.test(loc) || point.id === "ki1") return { plate: "sole", ...sole(point, loc) };
   if (/on the palm|thenar|between the 2nd and 3rd metacarpal|between the 4th and 5th metacarpal/.test(loc) || point.id === "pc8" || point.id === "ht8" || point.id === "lu10") {
     return { plate: "palm", ...palm(point, loc) };
@@ -887,33 +938,9 @@ function hip(point: Point, loc: string): { x: number; y: number; extra?: string 
   return { ...at(40, 60, { x: [28, 62], y: [40, 86] }) };
 }
 
-let sharedNudge: Map<string, { x: number; y: number }> | null = null;
-
-/** Locator rules that still land on one coordinate are fanned just enough that each point has its own marker. */
-function nudgeShared(point: Point, plate: string, x: number, y: number) {
-  if (!sharedNudge) {
-    sharedNudge = new Map();
-    const groups = new Map<string, Point[]>();
-    for (const item of POINTS) {
-      const spot = place(item, item.location.toLowerCase());
-      const key = `${spot.plate}|${spot.x.toFixed(1)}|${spot.y.toFixed(1)}`;
-      const list = groups.get(key) ?? [];
-      list.push(item);
-      groups.set(key, list);
-    }
-    for (const list of groups.values()) {
-      if (list.length < 2) continue;
-      list.sort((a, b) => a.code.localeCompare(b.code));
-      list.forEach((item, index) => {
-        const turn = (index / list.length) * Math.PI * 2 - Math.PI / 2;
-        const ring = list.length > 4 ? 3.4 : 2.4;
-        sharedNudge!.set(item.id, { x: Math.cos(turn) * ring, y: Math.sin(turn) * ring * 0.7 });
-      });
-    }
-  }
-  const shift = sharedNudge.get(point.id);
-  if (!shift || plate === "vertex" || point.id === "ren8") return { x, y };
-  return { x: Math.min(92, Math.max(8, x + shift.x)), y: Math.min(92, Math.max(8, y + shift.y)) };
+/** Points that share a coordinate stay stacked. Fanning them would move a correct mark off the landmark. */
+function nudgeShared(_point: Point, _plate: string, x: number, y: number) {
+  return { x, y };
 }
 
 function labelsFor(plate: string, x: number, y: number, extra?: AtlasLabel[]) {
@@ -969,111 +996,116 @@ const PATH_NOTE =
 export function pathwayFor(channelId: string): Pathway | null {
   const front: Record<string, Array<[number, number]>> = {
     lu: [
-      [64, 30],
-      [68, 26],
-      [70, 38],
-      [69, 48],
-      [70, 52],
+      [60, 25],
+      [64, 31],
+      [66, 37],
+      [66, 42],
+      [65, 48],
+      [67, 53],
     ],
     li: [
-      [71, 53],
-      [70, 48],
-      [70, 36],
-      [68, 26],
-      [62, 19],
-      [57, 12],
+      [66, 53],
+      [65, 47],
+      [66, 40],
+      [67, 32],
+      [67, 24],
+      [60, 18],
+      [55, 12],
     ],
     st: [
-      [56, 11],
-      [58, 16],
-      [60, 23],
-      [62, 33],
-      [61, 44],
+      [55, 11],
+      [57, 16],
+      [59, 24],
+      [60, 34],
+      [59, 44],
       [60, 58],
       [60, 70],
-      [61, 87],
-      [63, 93],
+      [60, 82],
+      [60, 90],
     ],
     sp: [
-      [60, 94],
-      [59, 87],
-      [58, 72],
-      [57, 55],
-      [58, 42],
-      [60, 32],
+      [58, 90],
+      [58, 80],
+      [57, 68],
+      [56, 54],
+      [57, 40],
+      [60, 28],
     ],
     ht: [
-      [66, 34],
-      [68, 42],
-      [70, 52],
+      [62, 32],
+      [64, 40],
+      [65, 48],
+      [64, 53],
     ],
     ki: [
-      [61, 94],
-      [59, 87],
-      [57, 74],
-      [56, 52],
-      [58, 38],
-      [61, 30],
+      [58, 89],
+      [57, 76],
+      [56, 60],
+      [55, 44],
+      [57, 32],
     ],
     pc: [
-      [60, 33],
-      [67, 41],
-      [69, 50],
-      [70, 53],
+      [58, 33],
+      [64, 40],
+      [65, 48],
+      [66, 53],
     ],
     lv: [
-      [59, 94],
-      [58, 86],
-      [57, 72],
-      [55, 50],
-      [58, 34],
+      [58, 90],
+      [57, 74],
+      [55, 52],
+      [56, 34],
     ],
     ren: [
-      [50, 58],
-      [50, 44],
-      [50, 34],
-      [50, 22],
       [50, 15],
+      [50, 22],
+      [50, 32],
+      [50, 42],
+      [50, 50],
     ],
     gb: [
-      [62, 11],
-      [70, 18],
-      [73, 26],
-      [71, 38],
-      [67, 52],
-      [64, 70],
-      [63, 87],
-      [64, 93],
+      [57, 11],
+      [66, 21],
+      [63, 32],
+      [62, 44],
+      [62, 56],
+      [63, 68],
+      [63, 80],
+      [62, 90],
     ],
   };
   const back: Record<string, Array<[number, number]>> = {
     bl: [
       [56, 8],
-      [58, 17],
-      [60, 30],
-      [59, 46],
-      [58, 60],
-      [60, 74],
-      [61, 88],
+      [57, 16],
+      [58, 28],
+      [58, 42],
+      [58, 54],
+      [60, 66],
+      [60, 78],
+      [60, 88],
     ],
     du: [
-      [50, 52],
-      [50, 36],
-      [50, 18],
-      [50, 8],
+      [50, 7],
+      [50, 16],
+      [50, 30],
+      [50, 44],
+      [50, 56],
     ],
     si: [
-      [74, 55],
-      [72, 44],
-      [68, 30],
-      [62, 20],
-      [58, 15],
+      [64, 53],
+      [65, 46],
+      [66, 38],
+      [63, 28],
+      [58, 18],
+      [56, 13],
     ],
     sj: [
-      [73, 55],
-      [71, 42],
-      [67, 28],
-      [60, 16],
+      [64, 53],
+      [65, 44],
+      [66, 36],
+      [62, 26],
+      [57, 14],
     ],
   };
   if (front[channelId]) return { plate: "body-front", route: front[channelId], note: PATH_NOTE };
